@@ -1,0 +1,74 @@
+% Credit: Google Gemini.
+% The magic happens inside the optional arguments of the \includepdf command:
+% pages=-: This tells LaTeX to include all pages from the target PDF. If you only
+% wanted pages 2 through 5, you would use pages={2-5}.
+% pagecommand={\thispagestyle{plain}}: By default, pdfpages inserts PDFs using an
+% empty page style (no headers, no footers, no page numbers). Setting this to
+% plain forces LaTeX to stamp its own continuous page numbers at the bottom of
+% every imported PDF page.
+% addtotoc={...}: This is how you build the Table of Contents. It takes a
+% comma-separated list of five variables for every TOC entry you want to create:
+% Page number in the included PDF: (e.g., 1 for the first page of chapter1.pdf).
+% Sectioning level: (chapter, section, subsection, etc.).
+% Depth: (1 for chapter, 2 for section, 3 for subsection).
+% TOC Text: What you actually want it to say in the Table of Contents.
+% Label: A unique identifier in case you want to reference it elsewhere in the
+% book (e.g., chap:two).
+
+\documentclass[12pt,a4paper]{book}
+
+% Essential packages.
+\usepackage{pdfpages}
+
+% Makes the TOC clickable.
+\usepackage{hyperref}
+
+\begin{document}
+
+\frontmatter
+% Generates the unified Table of Contents
+\tableofcontents
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{empty}},
+    addtotoc={
+            1, chapter, 1, {Dedication}, {}
+        }
+]{dedication.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{empty}},
+    addtotoc={
+            1, chapter, 1, {Preface}, {}
+        }
+]{preface.pdf}
+
+\mainmatter
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {A Dialogue on the Book}, {}
+        }
+]{dialogue-threeeasy.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Introduction to Operating Systems}, {}
+        }
+]{intro.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {A Dialogue on Virtualization}, {}
+        }
+]{dialogue-virtualization.pdf}
+
+\end{document}
