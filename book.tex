@@ -1,21 +1,4 @@
-% Credit: Google Gemini.
-% The magic happens inside the optional arguments of the \includepdf command:
-% pages=-: This tells LaTeX to include all pages from the target PDF. If you only
-% wanted pages 2 through 5, you would use pages={2-5}.
-% pagecommand={\thispagestyle{plain}}: By default, pdfpages inserts PDFs using an
-% empty page style (no headers, no footers, no page numbers). Setting this to
-% plain forces LaTeX to stamp its own continuous page numbers at the bottom of
-% every imported PDF page.
-% addtotoc={...}: This is how you build the Table of Contents. It takes a
-% comma-separated list of five variables for every TOC entry you want to create:
-% Page number in the included PDF: (e.g., 1 for the first page of chapter1.pdf).
-% Sectioning level: (chapter, section, subsection, etc.).
-% Depth: (1 for chapter, 2 for section, 3 for subsection).
-% TOC Text: What you actually want it to say in the Table of Contents.
-% Label: A unique identifier in case you want to reference it elsewhere in the
-% book (e.g., chap:two).
-
-\documentclass[12pt,a4paper]{book}
+\documentclass[12pt,a4paper,openany]{book}
 
 % Essential packages.
 \usepackage{pdfpages}
@@ -29,32 +12,21 @@
 % Generates the unified Table of Contents
 \tableofcontents
 
-\includepdf[
-    pages=-,
-    pagecommand={\thispagestyle{empty}},
-    addtotoc={
-            1, chapter, 1, {Dedication}, {}
-        }
-]{dedication.pdf}
+\clearpage
+\makeatletter
+\@mainmattertrue
+\makeatother
+\pagenumbering{arabic}
 
-\includepdf[
-    pages=-,
-    pagecommand={\thispagestyle{empty}},
-    addtotoc={
-            1, chapter, 1, {Preface}, {}
-        }
-]{preface.pdf}
-
-\mainmatter
-
-\includepdf[
-    pages=-,
-    pagecommand={\thispagestyle{plain}},
-    addtotoc={
-            1, chapter, 1, {A Dialogue on the Book}, {}
-        }
-]{dialogue-threeeasy.pdf}
-
+% Set chapter to 1 so that Latex increments it to 2 for the next \includepdf.
+\setcounter{chapter}{1}
+% addtotoc: It takes a comma-separated list of five variables for every TOC entry
+% you want to create: Page number in the included PDF: (e.g., 1 for the first page of chapter1.pdf).
+% Sectioning level: (chapter, section, subsection, etc.).
+% Depth: (1 for chapter, 2 for section, 3 for subsection).
+% TOC Text: What you actually want it to say in the Table of Contents.
+% Label: A unique identifier in case you want to reference it elsewhere in the
+% book (e.g., chap:two).
 \includepdf[
     pages=-,
     pagecommand={\thispagestyle{plain}},
@@ -63,12 +35,410 @@
         }
 ]{intro.pdf}
 
+\setcounter{chapter}{3}
 \includepdf[
     pages=-,
     pagecommand={\thispagestyle{plain}},
     addtotoc={
-            1, chapter, 1, {A Dialogue on Virtualization}, {}
+            1, chapter, 1, {The Abstraction: The Process}, {}
         }
-]{dialogue-virtualization.pdf}
+]{cpu-intro.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Interlude: Process API}, {}
+        }
+]{cpu-api.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Mechanism: Limited Direct Execution}, {}
+        }
+]{cpu-mechanisms.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Scheduling: Introduction}, {}
+        }
+]{cpu-sched.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Scheduling: The Multi-Level Feedback Queue}, {}
+        }
+]{cpu-sched-mlfq.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Scheduling: Proportional Share}, {}
+        }
+]{cpu-sched-lottery.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Multiprocessor Scheduling (Advanced)}, {}
+        }
+]{cpu-sched-multi.pdf}
+
+\setcounter{chapter}{12}
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {The Abstraction: Address Spaces}, {}
+        }
+]{vm-intro.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Interlude: Memory API}, {}
+        }
+]{vm-api.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Mechanism: Address Translation}, {}
+        }
+]{vm-mechanism.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Segmentation}, {}
+        }
+]{vm-segmentation.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Free-Space Management}, {}
+        }
+]{vm-freespace.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Paging: Introduction}, {}
+        }
+]{vm-paging.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Paging: Faster Translations (TLBs)}, {}
+        }
+]{vm-tlbs.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Paging: Smaller Tables}, {}
+        }
+]{vm-smalltables.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Beyond Physical Memory: Mechanisms}, {}
+        }
+]{vm-beyondphys.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Beyond Physical Memory: Policies}, {}
+        }
+]{vm-beyondphys-policy.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Complete Virtual Memory Systems}, {}
+        }
+]{vm-complete.pdf}
+
+\setcounter{chapter}{25}
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Concurrency: An Introduction}, {}
+        }
+]{threads-intro.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Interlude: Thread API}, {}
+        }
+]{threads-api.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Locks}, {}
+        }
+]{threads-locks.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Lock-based Concurrent Data Structures}, {}
+        }
+]{threads-locks-usage.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Condition Variables}, {}
+        }
+]{threads-cv.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Semaphores}, {}
+        }
+]{threads-sema.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Common Concurrency Problems}, {}
+        }
+]{threads-bugs.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Event-based Concurrency (Advanced)}, {}
+        }
+]{threads-events.pdf}
+
+\setcounter{chapter}{35}
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {I/O Devices}, {}
+        }
+]{file-devices.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Hard Disk Drives}, {}
+        }
+]{file-disks.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Redundant Arrays of Inexpensive Disks (RAIDs)}, {}
+        }
+]{file-raid.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Interlude: Files and Directories}, {}
+        }
+]{file-intro.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {File System Implementation}, {}
+        }
+]{file-implementation.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Locality and The Fast File System}, {}
+        }
+]{file-ffs.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Crash Consistency: FSCK and Journaling}, {}
+        }
+]{file-journaling.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Log-structured File Systems}, {}
+        }
+]{file-lfs.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Flash-based SSDs}, {}
+        }
+]{file-ssd.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Data Integrity and Protection}, {}
+        }
+]{file-integrity.pdf}
+
+\setcounter{chapter}{47}
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Distributed Systems}, {}
+        }
+]{dist-intro.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Sun's Network File System (NFS)}, {}
+        }
+]{dist-nfs.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {The Andrew File System (AFS)}, {}
+        }
+]{dist-afs.pdf}
+
+\setcounter{chapter}{52}
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Introduction to Operating System Security}, {}
+        }
+]{security-intro.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Authentication}, {}
+        }
+]{security-authentication.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Access Control}, {}
+        }
+]{security-access.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Protecting Information With Cryptography}, {}
+        }
+]{security-crypto.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Distributed System Security}, {}
+        }
+]{security-distributed.pdf}
+
+\appendix
+
+\setcounter{chapter}{1} %A.
+% Set to B.
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Virtual Machine Monitors}, {}
+        }
+]{vmm-intro.pdf}
+
+\setcounter{chapter}{3} %C.
+% Set to D.
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Monitors (Deprecated)}, {}
+        }
+]{threads-monitors.pdf}
+
+\setcounter{chapter}{5} %E.
+% Set to F.
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Laboratory: Tutorial}, {}
+        }
+]{lab-tutorial.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Laboratory: Systems Projects}, {}
+        }
+]{lab-projects-systems.pdf}
+
+\includepdf[
+    pages=-,
+    pagecommand={\thispagestyle{plain}},
+    addtotoc={
+            1, chapter, 1, {Laboratory: xv6 Projects}, {}
+        }
+]{lab-projects-xv6.pdf}
 
 \end{document}
