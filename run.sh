@@ -1,3 +1,4 @@
+#!/bin/bash 
 BASE_URL="https://pages.cs.wisc.edu/~remzi/OSTEP/"
  
 # Ignore dedication, preface and dialogues as
