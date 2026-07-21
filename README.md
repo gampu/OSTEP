@@ -1,4 +1,4 @@
-> Combine all chapters of [Operating Systems: Three Easy Pieces(OSTEP)](https://pages.cs.wisc.edu/~remzi/OSTEP/) into a single PDF with a table of contents and centralized page numbering system.
+> Combine all chapters of [Operating Systems: Three Easy Pieces(OSTEP)](https://pages.cs.wisc.edu/~remzi/OSTEP/) into a single PDF with a table of contents and centralized page numbering.
 
 
 ## Manual Setup
